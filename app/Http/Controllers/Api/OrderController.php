@@ -26,6 +26,7 @@ class OrderController extends Controller
         return OrderResource::collection($orders);
     }
 
+
     /**
      * Store a newly created resource in storage.
      */
@@ -61,6 +62,17 @@ class OrderController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $order = Order::find($id);
+        $user = Auth::user();
+
+        $order->update([
+            "number" => $request->number,
+            "user_id" => $user->id
+        ]);
+
+        return response()->json([
+            'message' => 'order Updated Successfully'
+        ]);
     }
 
     /**

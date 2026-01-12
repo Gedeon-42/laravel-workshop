@@ -18,7 +18,9 @@ class OrderResource extends JsonResource
             "id" => $this->id,
             "number" => $this->number,
             // "items_count" => $this->items_count,
-            // 'user' => new UserResource($this->user)
+            'items' => ItemResource::collection(
+                $this->whenLoaded('items')
+            ),
         ];
     }
 }

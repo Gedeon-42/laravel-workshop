@@ -2,8 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use App\Models\Item;
+use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\ItemResource;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Resources\OrderResource;
+use App\Http\Requests\Item\UpdateRequest;
 
 class ItemController extends Controller
 {
@@ -13,6 +20,9 @@ class ItemController extends Controller
     public function index()
     {
         //
+        $user = Auth::user();
+        $items = Order::where('user_id', $user->id)->with('items')->paginate(10);
+        return OrderResource::collection($items);
     }
 
     /**
@@ -21,6 +31,21 @@ class ItemController extends Controller
     public function store(Request $request)
     {
         //
+
+        $order = Order::findOrFail($request->order_id);
+        $product = Product::findOrFail($request->product_id);
+        Item::create([
+            'quantity' => $request->quantity,
+            'unit_price' => $request->unit_price,
+            'product_id' => $request->product_id,
+            'order_id' => $order->id,
+            'product_name' => $product->name,
+
+        ]);
+
+        return response()->json([
+            'message' => 'item created succefully'
+        ]);
     }
 
     /**
@@ -34,9 +59,11 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateRequest $request, $id)
     {
         //
+
+
     }
 
     /**
