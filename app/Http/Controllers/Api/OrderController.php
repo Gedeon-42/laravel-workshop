@@ -52,8 +52,8 @@ class OrderController extends Controller
     public function show(string $id)
     {
         //
-        $order = Order::findOrFail($id);
-        return new OrderResource($order->loadCount('items'));
+        $order = Order::with('items')->findOrFail($id);
+        return new OrderResource($order);
     }
 
     /**
@@ -81,5 +81,11 @@ class OrderController extends Controller
     public function destroy(string $id)
     {
         //
+        $user = Auth::user();
+        $order = Order::where('user_id', $user->id)->findOrFail($id);
+        $order->delete();
+        return response()->json([
+            'message' => 'order deleted successfully'
+        ]);
     }
 }

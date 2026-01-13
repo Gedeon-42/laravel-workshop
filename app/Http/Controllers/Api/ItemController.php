@@ -51,9 +51,11 @@ class ItemController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show( $id)
     {
         //
+         $item = Item::findOrFail($id);
+        return new Item($item);
     }
 
     /**
@@ -62,7 +64,21 @@ class ItemController extends Controller
     public function update(UpdateRequest $request, $id)
     {
         //
+           $order = Order::findOrFail($request->order_id);
+        $product = Product::findOrFail($request->product_id);
+        $item = Item::findOrFail($id);
+        $item->update([
+            'quantity' => $request->quantity,
+            'unit_price' => $request->unit_price,
+            'product_id' => $request->product_id,
+            'order_id' => $order->id,
+            'product_name' => $product->name,
 
+        ]);
+
+        return response()->json([
+            'message' => 'item updated succefully'
+        ]);
 
     }
 
@@ -72,5 +88,11 @@ class ItemController extends Controller
     public function destroy(string $id)
     {
         //
+        
+        $item = Item::findOrFail($id);
+        $item->delete();
+        return response()->json([
+            'message' => 'item deleted successfully'
+        ]);
     }
 }
