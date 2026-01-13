@@ -66,6 +66,7 @@ class OrderController extends Controller
         $order = Order::with('items')->findOrFail($id);
         return new OrderResource($order);
     }
+    
 
     /**
      * Update the specified resource in storage.

@@ -11,10 +11,10 @@
 
 <a href="/dashboard">Back To dashboard</a><br/>
     <a href="{{route('orders.create')}}">Create Order</a>
-   <h4>Total Orders: {{ $totalOrders }}</h4>
+   {{-- <h4>Total Orders: {{ $totalOrders }}</h4>
 <h4>Pending Orders: {{ $pendingOrders }}</h4>
 <h4>Delivered Orders: {{ $deliveredOrders }}</h4>
-<h4>Waiting Orders: {{ $waitingOrders }}</h4>
+<h4>Waiting Orders: {{ $waitingOrders }}</h4> --}}
 
     <h1>Orders List</h1>
 

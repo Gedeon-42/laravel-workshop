@@ -11,8 +11,8 @@ class CreateOrderData extends CustomData
     protected function expectedProperties(): array
     {
         return [
-            'number' => $this->property(),
-            'user_id'=>$this->property(User::class)
+            'number' => $this->property()->rules(['required', 'string']),
+            'user_id?' => $this->property(User::class)
         ];
     }
    
@@ -20,5 +20,8 @@ class CreateOrderData extends CustomData
     public function boot()
     {
         // make validation before data is injected to action
+        if (empty($this->user_id)) {
+            $this->user_id = Auth::user();
+        }
     }
 }

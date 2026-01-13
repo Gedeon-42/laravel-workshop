@@ -9,49 +9,42 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use App\Http\Requests\Order\StoreOrderRequest;
+use App\Services\OrderService;
+use App\Action\CreateOrderAction;
 
 class OrderController extends Controller
 {
+    public function __construct(protected OrderService $orderService) {}
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
         //
-        $user = Auth::user();
-        $query = Order::where('user_id', $user->id);
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        $orders = $query
-            ->withCount('items')
-            ->withSum('items as sum_of_unit_price', 'unit_price')
-            ->paginate(10)
-            ->withQueryString();
+        $orders = $this->orderService->fetchAll($request);
 
 
-        $totalOrders   = Order::where('user_id', $user->id)->count();
-        $pendingOrders = Order::where('user_id', $user->id)
-            ->where('status', 'pending')
-            ->count();
 
-        $deliveredOrders = Order::where('user_id', $user->id)
-            ->where('status', 'delivered')
-            ->count();
+        // $totalOrders   = Order::where('user_id', $user->id)->count();
+        // $pendingOrders = Order::where('user_id', $user->id)
+        //     ->where('status', 'pending')
+        //     ->count();
 
-        $waitingOrders = Order::where('user_id', $user->id)
-            ->where('status', 'waiting')
-            ->count();
+        // $deliveredOrders = Order::where('user_id', $user->id)
+        //     ->where('status', 'delivered')
+        //     ->count();
+
+        // $waitingOrders = Order::where('user_id', $user->id)
+        //     ->where('status', 'waiting')
+        //     ->count();
 
         // dd($orders);
         return view('orders.index', [
             'orders' => $orders,
-            'totalOrders'     => $totalOrders,
-            'pendingOrders'   => $pendingOrders,
-            'deliveredOrders' => $deliveredOrders,
-            'waitingOrders' => $waitingOrders
+
+
         ]);
         // dd($orders);
     }
@@ -84,12 +77,9 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request)
     {
         //
-        $user = Auth::user();
 
-        Order::create([
-            "user_id" => $user->id,
-            "number" => $request->number
-        ]);
+        $order = $this->orderService->createOrder(auth()->user(), $request->validated());
+
 
         return redirect()->route('orders.index');
     }
@@ -135,7 +125,7 @@ class OrderController extends Controller
     {
         //
 
-        $order->delete();
+        $this->orderService->deleteOrder($order);
         return redirect()->route('orders.index');
     }
 }
