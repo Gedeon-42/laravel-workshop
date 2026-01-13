@@ -7,6 +7,7 @@ use Kakaprodo\CustomData\CustomData;
 
 class UpdateStatusData extends CustomData
 {
+    
     protected function expectedProperties(): array
     {
         return [
