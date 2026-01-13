@@ -17,12 +17,13 @@ class ItemController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Order $order)
     {
         //
-        $user = Auth::user();
-        $items = Order::where('user_id', $user->id)->with('items')->paginate(10);
-        return OrderResource::collection($items);
+        // dd($order);
+        // $user = Auth::user();
+        $items = $order->items()->paginate();
+        return ItemResource::collection($items);
     }
 
     /**
@@ -31,7 +32,6 @@ class ItemController extends Controller
     public function store(Request $request)
     {
         //
-
         $order = Order::findOrFail($request->order_id);
         $product = Product::findOrFail($request->product_id);
         Item::create([
@@ -40,7 +40,6 @@ class ItemController extends Controller
             'product_id' => $request->product_id,
             'order_id' => $order->id,
             'product_name' => $product->name,
-
         ]);
 
         return response()->json([
@@ -51,10 +50,10 @@ class ItemController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show( $id)
+    public function show($id)
     {
         //
-         $item = Item::findOrFail($id);
+        $item = Item::findOrFail($id);
         return new Item($item);
     }
 
@@ -64,7 +63,7 @@ class ItemController extends Controller
     public function update(UpdateRequest $request, $id)
     {
         //
-           $order = Order::findOrFail($request->order_id);
+        $order = Order::findOrFail($request->order_id);
         $product = Product::findOrFail($request->product_id);
         $item = Item::findOrFail($id);
         $item->update([
@@ -79,7 +78,6 @@ class ItemController extends Controller
         return response()->json([
             'message' => 'item updated succefully'
         ]);
-
     }
 
     /**
@@ -88,7 +86,7 @@ class ItemController extends Controller
     public function destroy(string $id)
     {
         //
-        
+
         $item = Item::findOrFail($id);
         $item->delete();
         return response()->json([

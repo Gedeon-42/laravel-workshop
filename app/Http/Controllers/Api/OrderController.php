@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\Orders\UpdateOrderStatusAction;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Order\StoreOrderRequest;
+use App\Http\Requests\Order\UpdateOrderStatusRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Resources\OrderResource;
 
@@ -33,19 +35,22 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request)
     {
         //
-        $user = Auth::user();
-        $order =  Order::create([
-            "number" => $request->number,
-            "user_id" => $user->id
-        ]);
-        return response()->json([
-            "message" => "order created successfully",
-            "order" => $order
-        ]);
+        //    #order = $this->orderService->createOrder(user(), $request->validated());
+
 
         // return new OrderResource($order);
     }
 
+    public function updateStatus(UpdateOrderStatusRequest $request, $order)
+    {
+        (new UpdateOrderStatusAction())->handle($order, $request->validated());
+
+        // UpdateOrderStatusAction::process([
+        //     'order' => $order,
+        //     'status' => $request->status
+        // ]);
+        return new OrderResource(($order));
+    }
     /**
      * Display the specified resource.
      */
@@ -64,7 +69,6 @@ class OrderController extends Controller
         //
         $order = Order::find($id);
         $user = Auth::user();
-
         $order->update([
             "number" => $request->number,
             "user_id" => $user->id

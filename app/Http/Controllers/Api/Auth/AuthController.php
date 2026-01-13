@@ -57,20 +57,18 @@ class AuthController extends Controller
         ]);
     }
 
-
-    public function profile(){
+    public function profile()
+    {
         $user = Auth::user();
         return new UserResource($user);
     }
-    
-      public function logout(Request $request)
-    {
-        
-        $user = $request->user();
-         $user->currentAccessToken()->delete();
 
+    public function logout(Request $request)
+    {
+        $user = $request->user();
+        $user->token()->revoke();
         return response()->json([
-            'message'=>'logout successfully'
+            'message' => 'logout successfully'
         ]);
     }
 }

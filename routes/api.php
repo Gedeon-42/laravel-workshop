@@ -28,3 +28,4 @@ Route::apiResource('orders.items',ItemController::class)->middleware('auth:api')
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::get('/user',[AuthController::class,'profile'])->middleware('auth:api');
+Route::put('/orders/{id}/update-order-status',[OrderController::class,'updateStatus'])->middleware('auth:api');
