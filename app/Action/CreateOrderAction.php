@@ -13,7 +13,7 @@ class CreateOrderAction extends CustomActionBuilder
      */
     public function handle(CreateOrderData $data)
     {
-        // Use the injected user (set in CreateOrderData boot) and create the order
+
         $user = $data->user_id ?? auth()->user();
 
         return $user->orders()->create([

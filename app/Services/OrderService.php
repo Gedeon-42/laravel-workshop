@@ -17,7 +17,7 @@ class OrderService
       ->when($request->status, function ($query, $status) {
         $query->where('status', $status);
       })
-      ->paginate(10);
+      ->paginate(15);
   }
   
 

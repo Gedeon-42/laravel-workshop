@@ -33,14 +33,12 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreOrderRequest $request)
+    public function store(Request $request)
     {
         //
         // $order = $this->orderService->createOrder(auth()->user(), $request->validated());
         $order =  CreateOrderAction::process([
-             'number' => $request->number,
-           
-            
+            'number' => $request->number,
         ]);
 
         return new OrderResource($order);
@@ -66,7 +64,7 @@ class OrderController extends Controller
         $order = Order::with('items')->findOrFail($id);
         return new OrderResource($order);
     }
-    
+
 
     /**
      * Update the specified resource in storage.
@@ -85,7 +83,7 @@ class OrderController extends Controller
     {
         //
         // $this->orderService->deleteOrder($order);
-        // (new DeleteOrderAction())->handle($order);
+
         $this->deleteOrderAction->handle($order);
         return response()->json([
             'message' => 'order deleted successfully'
