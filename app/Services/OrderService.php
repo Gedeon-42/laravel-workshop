@@ -13,13 +13,14 @@ class OrderService
   public function fetchAll(Request $request)
   {
 
+
     return Order::where('user_id',  Auth::id())
       ->when($request->status, function ($query, $status) {
         $query->where('status', $status);
       })
       ->paginate(15);
   }
-  
+
 
 
   public function createOrder(User $authUser, $payload): Order
