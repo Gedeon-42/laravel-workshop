@@ -1,5 +1,7 @@
 <?php
 
+use App\Mail\TestMail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\ItemController;
@@ -25,6 +27,15 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 
+
+Route::get('/test-email', function () {
+    try {
+        Mail::to('test@example.com')->send(new TestMail());
+        return 'Email sent successfully! Check MailHog at http://localhost:8025';
+    } catch (\Exception $e) {
+        return 'Error: ' . $e->getMessage();
+    }
+});
 
 Route::middleware('auth')->group(function () {
       Route::resource('/orders', OrderController::class);

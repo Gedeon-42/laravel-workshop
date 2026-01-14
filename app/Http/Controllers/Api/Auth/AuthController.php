@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Resources\UserResource;
+use App\Jobs\SendVerificationEmail;
 
 class AuthController extends Controller
 {
@@ -25,8 +26,9 @@ class AuthController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
-
         $token = $user->createToken('Token')->accessToken;
+        // Push the job onto the queue
+        SendVerificationEmail::dispatch($user);
         return response([
             'user' => $user,
             'token' => $token

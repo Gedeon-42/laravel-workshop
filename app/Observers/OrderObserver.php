@@ -58,8 +58,8 @@ class OrderObserver
     }
 
 
-    public function retrieved(Order $order): void
-    {
-        Log::info('Retrieved Order: ' . $order->number);
-    }
+    // public function retrieved(Order $order): void
+    // {
+    //     Log::info('Retrieved Order: ' . $order->number);
+    // }
 }

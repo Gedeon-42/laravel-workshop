@@ -21,7 +21,7 @@ class SendVerificationEmail implements ShouldQueue
     public function __construct(User $user)
     {
         //
-        $this->user=$user;
+        $this->user = $user;
     }
 
     /**
@@ -30,6 +30,8 @@ class SendVerificationEmail implements ShouldQueue
     public function handle(): void
     {
         //
-        dd($this->user->email);
+         sleep(30);
+
+       dump("Verification code sent to user: {$this->user->email}");
     }
 }
