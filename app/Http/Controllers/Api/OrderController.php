@@ -20,13 +20,12 @@ class OrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function __construct(protected OrderService $orderService) {
-
-    }
+    public function __construct(protected OrderService $orderService) {}
 
     public function index(Request $request)
     {
         //
+        
         $orders = $this->orderService->fetchAll($request);
         return OrderResource::collection($orders);
     }
@@ -35,7 +34,7 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreOrderRequest $request)
     {
         //
         //  $order = $this->orderService->createOrder(auth()->user(), $request->validated());
@@ -74,7 +73,7 @@ class OrderController extends Controller
     public function update(UpdateRequest $request, Order $order)
     {
         //
-        $this->authorize('update',$order);
+        $this->authorize('update', $order);
         $order = $this->orderService->updateOrder($order, $request->validated());
         return new OrderResource($order);
     }
@@ -82,12 +81,12 @@ class OrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Order $order,DeleteOrderAction $deleteOrderAction)
+    public function destroy(Order $order, DeleteOrderAction $deleteOrderAction)
     {
-        //
+        $this->authorize('delete', $order);
         //  $this->orderService->deleteOrder($order);
 
-         $deleteOrderAction->handle($order);
+        $deleteOrderAction->handle($order);
         return response()->json([
             'message' => 'order deleted successfully'
         ]);

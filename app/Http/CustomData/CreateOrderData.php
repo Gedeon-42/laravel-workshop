@@ -12,7 +12,7 @@ class CreateOrderData extends CustomData
     {
         return [
             'number' => $this->property()->rules(['required']),
-            'user?' => $this->property(User::class)
+            'user_id?' => $this->property(User::class)
         ];
     }
 
@@ -21,7 +21,7 @@ class CreateOrderData extends CustomData
     {
 
         if (empty($this->user_id)) {
-            $this->user_id = Auth::id();
+            $this->user_id = Auth::user();
         }
     }
 }

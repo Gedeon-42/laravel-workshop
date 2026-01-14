@@ -3,9 +3,20 @@
 namespace App\Observers;
 
 use App\Models\Order;
+use Illuminate\Support\Facades\Log;
 
 class OrderObserver
 {
+
+    public function creating(Order $order): void
+    {
+        if (empty($order->slug)) {
+            $slug = 'order-' . $order->user_id . '-' . $order->number;
+            $order->slug = $slug;
+        }
+    }
+
+
     /**
      * Handle the Order "created" event.
      */
@@ -44,5 +55,11 @@ class OrderObserver
     public function forceDeleted(Order $order): void
     {
         //
+    }
+
+
+    public function retrieved(Order $order): void
+    {
+        Log::info('Retrieved Order: ' . $order->number);
     }
 }
