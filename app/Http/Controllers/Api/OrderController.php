@@ -6,6 +6,7 @@ use App\Models\Order;
 use Illuminate\Http\Request;
 use App\Services\OrderService;
 use App\Action\CreateOrderAction;
+use App\Actions\Orders\CompleteOrderAction;
 use App\Jobs\SendNotificationEmail;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -51,7 +52,7 @@ class OrderController extends Controller
 
     public function updateStatus(UpdateOrderStatusRequest $request, $order)
     {
-         (new UpdateOrderStatusAction())->handle($order, $request->validated());
+        (new UpdateOrderStatusAction())->handle($order, $request->validated());
 
         // UpdateOrderStatusAction::process([
         //     'order' => $order,
@@ -59,6 +60,18 @@ class OrderController extends Controller
         // ]);
         return new OrderResource(($order));
     }
+
+    public function completeOrderStatus(
+        Order $order,
+        CompleteOrderAction $completeOrderAction
+    ) {
+        $completeOrderAction->handle($order);
+
+        return response()->json([
+            'message' => 'Order status completed successfully',
+        ]);
+    }
+
     /**
      * Display the specified resource.
      */

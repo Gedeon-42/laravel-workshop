@@ -13,7 +13,7 @@ class Order extends Model
 {
     use HasFactory,SoftDeletes;
 
-    protected $fillable = ['number','user_id'];
+    protected $fillable = ['number','user_id','status'];
     const STATUS_PENDING = 'pending';
     const STATUS_COMPLETED = 'completed';
     const STATUS_WAITING = 'waiting';

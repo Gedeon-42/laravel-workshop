@@ -6,6 +6,7 @@ use App\Models\Order;
 
 class UpdateOrderStatusAction
 {
+    
     public function handle(Order $order, $payload)
     {
         $newStatus = $payload['status'];
@@ -21,6 +22,7 @@ class UpdateOrderStatusAction
             throw new \Exception("Unsupported status: " . $newStatus);
         }
 
+        
 
         $order->status = $payload['status'];
         $order->save();

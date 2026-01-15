@@ -28,14 +28,14 @@ class CleanupPendingOrders extends Command
     public function handle()
     {
         //
-        
+
         $cutoffDate = Carbon::now()->subDays(7);
 
-         Order::query()
+        Order::query()
             ->where('status', 'pending')
             ->where('created_at', '<', $cutoffDate)
             ->whereDoesntHave('items')
             ->delete();
-            // $this->info('pending order  deleted!'. $cutoffDate);
+        // $this->info('pending order  deleted!'. $cutoffDate);
     }
 }
