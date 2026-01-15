@@ -51,7 +51,7 @@ class OrderController extends Controller
 
     public function updateStatus(UpdateOrderStatusRequest $request, $order)
     {
-        (new UpdateOrderStatusAction())->handle($order, $request->validated());
+         (new UpdateOrderStatusAction())->handle($order, $request->validated());
 
         // UpdateOrderStatusAction::process([
         //     'order' => $order,

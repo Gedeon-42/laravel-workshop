@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Carbon\Carbon;
+use App\Models\Order;
 use Illuminate\Console\Command;
 
 class CleanupPendingOrders extends Command
@@ -26,6 +28,14 @@ class CleanupPendingOrders extends Command
     public function handle()
     {
         //
-         $this->info('pending order  deleted!');
+        
+        $cutoffDate = Carbon::now()->subDays(7);
+
+         Order::query()
+            ->where('status', 'pending')
+            ->where('created_at', '<', $cutoffDate)
+            ->whereDoesntHave('items')
+            ->delete();
+            // $this->info('pending order  deleted!'. $cutoffDate);
     }
 }
