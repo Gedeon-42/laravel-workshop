@@ -61,10 +61,7 @@ class OrderController extends Controller
         return new OrderResource(($order));
     }
 
-    public function completeOrderStatus(
-        Order $order,
-        CompleteOrderAction $completeOrderAction
-    ) {
+    public function completeOrderStatus(Order $order,CompleteOrderAction $completeOrderAction) {
         $completeOrderAction->handle($order);
 
         return response()->json([
