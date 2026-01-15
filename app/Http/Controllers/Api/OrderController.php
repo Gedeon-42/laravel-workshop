@@ -49,7 +49,6 @@ class OrderController extends Controller
         return new OrderResource($order);
     }
 
-
     public function updateStatus(UpdateOrderStatusRequest $request, $order)
     {
         (new UpdateOrderStatusAction())->handle($order, $request->validated());

@@ -2,15 +2,17 @@
 
 namespace App\Jobs;
 
-use App\Mail\SendNotificationEmail as MailSendNotificationEmail;
-use App\Models\Order;
 use App\Models\User;
+use App\Models\Order;
 use Illuminate\Bus\Queueable;
+
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Queue\SerializesModels;
+use App\Mail\SendOrderNotificationEmail;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use App\Mail\SendNotificationEmail as MailSendNotificationEmail;
 
 class SendNotificationEmail implements ShouldQueue
 {
@@ -31,9 +33,10 @@ class SendNotificationEmail implements ShouldQueue
     /**
      * Execute the job.
      */
+
     public function handle(): void
     {
         //
-         Mail::to($this->user->email)->send(new MailSendNotificationEmail($this->user,$this->order));
+         Mail::to($this->user->email)->send(new SendOrderNotificationEmail($this->user,$this->order));
     }
 }
