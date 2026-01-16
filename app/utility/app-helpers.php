@@ -9,4 +9,8 @@ if (!function_exists('user')) {
     {
         return Auth::user();
     }
+
 }
+
+
+

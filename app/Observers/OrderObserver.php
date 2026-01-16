@@ -32,14 +32,14 @@ class OrderObserver
     public function updated(Order $order): void
     {
         //
-        if ($order->status == 'completed') {
-            Http::post('http://localhost:8001/api/order-completed', [
-                'order_id' => $order->id,
-                'order_number' => $order->number,
-                'email' => $order->user->email,
+        // if ($order->status == 'completed') {
+        //     Http::post('http://localhost:8001/api/order-completed', [
+        //         'order_id' => $order->id,
+        //         'order_number' => $order->number,
+        //         'email' => $order->user->email,
 
-            ]);
-        }
+        //     ]);
+        // }
     }
 
     /**

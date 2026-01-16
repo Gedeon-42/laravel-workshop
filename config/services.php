@@ -31,9 +31,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+
+    
     'notification' => [
-        'base_url' => env('NOTIFICATION_API_URL'),
-    ]
+        'base_url' => env('NOTIFICATION_SERVICE_URL'),
+    ],
+
 
 
 

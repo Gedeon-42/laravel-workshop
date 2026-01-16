@@ -36,6 +36,6 @@ class CleanupPendingOrders extends Command
             ->where('created_at', '<', $cutoffDate)
             ->whereDoesntHave('items')
             ->delete();
-        // $this->info('pending order  deleted!'. $cutoffDate);
+        
     }
 }

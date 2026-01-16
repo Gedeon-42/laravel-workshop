@@ -62,12 +62,14 @@ class OrderController extends Controller
     }
 
     public function completeOrderStatus(Order $order,CompleteOrderAction $completeOrderAction) {
-        $completeOrderAction->handle($order);
+       
+    $completeOrderAction->handle($order);
 
         return response()->json([
             'message' => 'Order status completed successfully',
         ]);
     }
+
 
     /**
      * Display the specified resource.

@@ -2,7 +2,7 @@
 
 
 return [
-    'notification'=>[
-        'base_url' => env('NOTIFICATION_API_URL'),
-    ]
+    'notification' => [
+        'base_url' => env('NOTIFICATION_SERVICE_URL'),
+    ],
 ];
