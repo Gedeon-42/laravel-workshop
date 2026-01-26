@@ -37,7 +37,6 @@ class OrderObserver
         //         'order_id' => $order->id,
         //         'order_number' => $order->number,
         //         'email' => $order->user->email,
-
         //     ]);
         // }
     }

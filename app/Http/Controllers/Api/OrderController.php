@@ -61,9 +61,10 @@ class OrderController extends Controller
         return new OrderResource(($order));
     }
 
-    public function completeOrderStatus(Order $order,CompleteOrderAction $completeOrderAction) {
-       
-    $completeOrderAction->handle($order);
+    public function completeOrderStatus(Order $order, CompleteOrderAction $completeOrderAction)
+    {
+
+        $completeOrderAction->handle($order);
 
         return response()->json([
             'message' => 'Order status completed successfully',
@@ -88,10 +89,12 @@ class OrderController extends Controller
     public function update(UpdateRequest $request, Order $order)
     {
         //
+        
         $this->authorize('update', $order);
         $order = $this->orderService->updateOrder($order, $request->validated());
         return new OrderResource($order);
     }
+
 
     /**
      * Remove the specified resource from storage.

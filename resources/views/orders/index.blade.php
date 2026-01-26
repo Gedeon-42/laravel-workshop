@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>orders</title>
+    <script src="https://test.webpay.guhemba.com/2.0.0/index.iife.js"></script>
+ 
 </head>
 <body>
 
 
 <a href="/dashboard">Back To dashboard</a><br/>
     <a href="{{route('orders.create')}}">Create Order</a>
-   {{-- <h4>Total Orders: {{ $totalOrders }}</h4>
-<h4>Pending Orders: {{ $pendingOrders }}</h4>
-<h4>Delivered Orders: {{ $deliveredOrders }}</h4>
-<h4>Waiting Orders: {{ $waitingOrders }}</h4> --}}
+    <div id="payment_wrapper">
+
+    </div>
+
 
     <h1>Orders List</h1>
-
 <form method="GET" action="{{ route('orders.index') }}">
     <label>Filter by status:</label>
 
@@ -73,6 +74,19 @@
 
 
 
-   
+      <script>
+  window.GuhembaPayCheckout('#payment_wrapper', {
+    QRData: {
+      // the qrcode data goes here
+    },
+    guhRedirect: 'https://your-server.com/provide/endpoint-to-redirect-user-to-guhemba',
+    onSuccess: function (response) {
+      // Handle successful payment
+    },
+    onError: function (error) {
+      // Handle payment error
+    }
+  });
+</script>
 </body>
 </html>
