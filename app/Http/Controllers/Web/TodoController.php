@@ -68,6 +68,7 @@ class TodoController extends Controller
         return view('todos.show', ['todos' => $todos]);
     }
 
+    
     /**
      * Show the form for editing the specified resource.
      */

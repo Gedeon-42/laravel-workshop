@@ -12,6 +12,7 @@ class CompleteOrderAction
 
     public function handle(Order $order)
     {
+        
         if ($order->status == Order::STATUS_COMPLETED) {
             throw new \Exception("Cannot update status of a completed order");
         }

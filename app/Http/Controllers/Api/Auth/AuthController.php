@@ -15,9 +15,6 @@ use App\Jobs\SendVerificationEmail;
 class AuthController extends Controller
 {
     //
-
-
-
     public function register(RegisterUserRequest $request)
     {
         $data = $request->validated();

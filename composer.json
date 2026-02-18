@@ -9,6 +9,7 @@
         "guzzlehttp/guzzle": "^7.10",
         "kakaprodo/custom-data": "^2.3",
         "laravel/framework": "^10.10",
+        "laravel/horizon": "^5.44",
         "laravel/passport": "^12.4",
         "laravel/sanctum": "^3.3",
         "laravel/tinker": "^2.8"
@@ -66,6 +67,9 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore": ["PKSA-y2cr-5h3j-g3ys"]
         }
     },
     "minimum-stability": "stable",

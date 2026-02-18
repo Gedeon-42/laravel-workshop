@@ -5,14 +5,12 @@ namespace App\Jobs;
 use App\Models\User;
 use App\Models\Order;
 use Illuminate\Bus\Queueable;
-
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Queue\SerializesModels;
 use App\Mail\SendOrderNotificationEmail;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use App\Mail\SendNotificationEmail as MailSendNotificationEmail;
 
 class SendNotificationEmail implements ShouldQueue
 {

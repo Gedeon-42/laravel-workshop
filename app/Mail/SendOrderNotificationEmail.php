@@ -35,6 +35,7 @@ class SendOrderNotificationEmail extends Mailable
         );
     }
 
+
     /**
      * Get the message content definition.
      */
@@ -48,6 +49,7 @@ class SendOrderNotificationEmail extends Mailable
         );
     }
 
+    
     /**
      * Get the attachments for the message.
      *

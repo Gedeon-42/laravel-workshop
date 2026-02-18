@@ -11,6 +11,7 @@ class OrderObserver
 
     public function creating(Order $order): void
     {
+
         if (empty($order->slug)) {
             $slug = 'order-' . $order->user_id . '-' . $order->number;
             $order->slug = $slug;
@@ -41,6 +42,7 @@ class OrderObserver
         // }
     }
 
+    
     /**
      * Handle the Order "deleted" event.
      */

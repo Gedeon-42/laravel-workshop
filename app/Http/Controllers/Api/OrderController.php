@@ -34,14 +34,17 @@ class OrderController extends Controller
     }
 
 
+
     /**
      * Store a newly created resource in storage.
      */
     public function store(StoreOrderRequest $request)
     {
+        
         //
         $order = $this->orderService->createOrder(auth()->user(), $request->validated());
         SendNotificationEmail::dispatch(auth()->user(), $order);
+
 
         // $order =  CreateOrderAction::process([
         //     'number' => $request->number,
@@ -89,7 +92,7 @@ class OrderController extends Controller
     public function update(UpdateRequest $request, Order $order)
     {
         //
-        
+
         $this->authorize('update', $order);
         $order = $this->orderService->updateOrder($order, $request->validated());
         return new OrderResource($order);
