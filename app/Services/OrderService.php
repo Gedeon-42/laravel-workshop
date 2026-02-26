@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Services;
-
 use App\Models\User;
 use App\Models\Order;
 use Illuminate\Http\Request;
@@ -31,6 +30,7 @@ class OrderService
     ]);
   }
 
+  
   public function updateOrder(Order $order, $payload): Order
   {
     $order->update([

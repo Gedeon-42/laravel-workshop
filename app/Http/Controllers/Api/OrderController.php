@@ -5,11 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use App\Services\OrderService;
-use App\Action\CreateOrderAction;
 use App\Actions\Orders\CompleteOrderAction;
 use App\Jobs\SendNotificationEmail;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Resources\OrderResource;
 use App\Actions\Orders\DeleteOrderAction;
 use App\Http\Requests\Order\UpdateRequest;
@@ -28,7 +26,6 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         //
-
         $orders = $this->orderService->fetchAll($request);
         return OrderResource::collection($orders);
     }
@@ -40,11 +37,9 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request)
     {
-        
         //
         $order = $this->orderService->createOrder(auth()->user(), $request->validated());
         SendNotificationEmail::dispatch(auth()->user(), $order);
-
 
         // $order =  CreateOrderAction::process([
         //     'number' => $request->number,

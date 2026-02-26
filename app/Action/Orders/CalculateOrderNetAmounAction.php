@@ -16,9 +16,7 @@ class CalculateOrderNetAmounAction extends CustomActionBuilder
         // $data->all();
 
         $orderTotalCost = $data->order->items()->sum('total_price');
-
         if($orderTotalCost == 0)return 0;
-
        $response =  Http::withHeaders([
         'Accept' => 'application/json',
        ])->get(config('utility.reward_base_url'));

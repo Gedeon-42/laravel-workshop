@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\CustomData;
-
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Kakaprodo\CustomData\CustomData;
@@ -16,10 +15,8 @@ class CreateOrderData extends CustomData
         ];
     }
 
-
     public function boot()
     {
-
         if (empty($this->user_id)) {
             $this->user_id = Auth::user();
         }

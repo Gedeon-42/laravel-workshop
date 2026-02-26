@@ -7,16 +7,16 @@ use Kakaprodo\CustomData\CustomData;
 
 class UpdateStatusData extends CustomData
 {
-    
     protected function expectedProperties(): array
     {
         return [
             'order' => $this->property(Order::class),
             'status' => $this->property()
-            ->inArray(Order::$supportedStatuses)->rules(['required', 'string', 'in:pending,waiting,complete' . implode(',', Order::$supportedStatuses)]),
+                ->inArray(Order::$supportedStatuses)->rules(['required', 'string', 'in:pending,waiting,complete' . implode(',', Order::$supportedStatuses)]),
         ];
     }
 
+    
     public function boot()
     {
         $newStatus = $this->status;
